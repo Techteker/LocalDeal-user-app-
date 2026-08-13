@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>LocalDeal — Nearby Business App</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f6f3;--card:#fff;--text:#111;--muted:#777;--line:#e7e8e3;--green:#15834b;--green2:#e8f7ee;--red:#ef476f;--yellow:#fff4d2}
+body{background:#ddd;color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.app{width:100%;max-width:520px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:92px;overflow:hidden}
+.header{padding:18px 17px 8px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:950;letter-spacing:-1.5px}.logo span{color:var(--green)}
+.location{margin-top:3px;color:var(--muted);font-size:11px;font-weight:650}
+.notification{width:43px;height:43px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:18px;position:relative}
+.notification:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#ef476f;right:9px;top:8px}
+.hero{margin:12px 14px 15px;padding:27px 21px;min-height:205px;border-radius:29px;color:white;background:radial-gradient(circle at 100% 0%,#38795a 0,transparent 35%),radial-gradient(circle at 0% 100%,#244b38 0,transparent 30%),linear-gradient(135deg,#0d0e0e,#292b2b);position:relative;overflow:hidden;animation:heroIn .6s ease}
+.hero small{color:#9be0b6;font-weight:950;letter-spacing:1.5px;font-size:10px}.hero h1{margin-top:8px;font-size:36px;line-height:.98;letter-spacing:-2.2px}.hero p{margin-top:13px;max-width:300px;color:#c9c9c9;line-height:1.5;font-size:12px}
+.hero-pills{display:flex;gap:7px;margin-top:18px}.hero-pill{padding:7px 10px;background:#ffffff12;border:1px solid #ffffff15;border-radius:100px;color:#ddd;font-size:9px;font-weight:800}
+.search{margin:0 14px 15px;background:white;border:1px solid var(--line);border-radius:18px;padding:5px 6px 5px 14px;display:flex;align-items:center;box-shadow:0 8px 30px #00000005}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:12px 9px;font-size:13px}.location-btn{border:0;background:#111;color:white;width:39px;height:39px;border-radius:12px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 15px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
+.category{flex:0 0 auto;border:1px solid var(--line);background:white;border-radius:100px;padding:10px 14px;color:#333;font-size:11px;font-weight:850}.category.active{background:#111;color:#fff;border-color:#111}
+.section{margin-top:13px}.section-header{padding:0 16px 11px;display:flex;justify-content:space-between;align-items:flex-end}.section-title h2{font-size:21px;letter-spacing:-.7px}.section-title p{margin-top:3px;color:#888;font-size:10px}.section-link{border:0;background:transparent;color:var(--green);font-size:10px;font-weight:950}
+.slider{display:flex;gap:12px;overflow-x:auto;padding:0 14px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.slider::-webkit-scrollbar{display:none}
+.business-card{flex:0 0 265px;background:white;border:1px solid var(--line);border-radius:23px;overflow:hidden;scroll-snap-align:start;box-shadow:0 8px 24px #00000006;animation:cardIn .5s ease both;transition:.2s}.business-card:active{transform:scale(.97)}
+.card-image{height:145px;position:relative;overflow:hidden}.card-image img{width:100%;height:100%;object-fit:cover}.card-badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;padding:7px 9px;border-radius:9px;font-size:8px;font-weight:950}
+.save-btn{position:absolute;top:9px;right:9px;width:36px;height:36px;border:0;background:#ffffffe8;border-radius:50%;font-size:19px;z-index:2}.save-btn.saved{color:var(--red)}
+.card-content{padding:13px}.card-title{font-size:16px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-category{margin-top:3px;color:#858585;font-size:10px}.card-meta{margin-top:9px;display:flex;justify-content:space-between;align-items:center}.rating{background:var(--yellow);padding:5px 7px;border-radius:8px;font-size:10px;font-weight:900}.distance{color:#777;font-size:10px;font-weight:700}.card-offer{margin-top:10px;padding:9px;border-radius:11px;background:var(--green2);color:var(--green);font-size:9px;font-weight:950}
+.reminder-card{flex:0 0 265px;min-height:188px;padding:17px;border-radius:23px;color:white;background:radial-gradient(circle at 100% 0%,#2b7652,transparent 35%),linear-gradient(135deg,#101111,#252626);scroll-snap-align:start;position:relative;overflow:hidden}.reminder-icon{width:43px;height:43px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#ffffff14;font-size:20px}.reminder-card h3{margin-top:14px;font-size:17px}.reminder-card p{margin-top:5px;color:#aaa;font-size:11px}.reminder-time{display:inline-block;margin-top:14px;padding:8px 10px;border-radius:9px;background:var(--green);color:#fff;font-size:9px;font-weight:900}
+.offer-card{flex:0 0 265px;background:white;border:1px solid var(--line);border-radius:22px;padding:15px;scroll-snap-align:start}.offer-top{display:flex;gap:10px}.offer-icon{width:44px;height:44px;min-width:44px;background:var(--green2);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px}.offer-card h3{font-size:15px}.offer-business{margin-top:3px;color:#888;font-size:10px}.offer-description{margin-top:12px;color:#666;font-size:11px;line-height:1.5}.coupon{margin-top:11px;background:#f3f4f0;border-radius:10px;padding:9px;display:flex;justify-content:space-between;font-size:9px;font-weight:950}.claim-btn{width:100%;margin-top:9px;padding:11px;border:0;border-radius:11px;background:#111;color:#fff;font-size:10px;font-weight:950}.claim-btn.claimed{background:var(--green)}
+.page{display:none}.page.active{display:block}.page-top{padding:17px;display:flex;align-items:center;justify-content:space-between}.page-top h1{font-size:27px;letter-spacing:-1px}.page-top p{margin-top:4px;color:#888;font-size:11px}
+.list{padding:0 14px}.list-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:13px}.list-image{height:180px;position:relative}.list-image img{width:100%;height:100%;object-fit:cover}.list-body{padding:14px}.list-head{display:flex;justify-content:space-between;gap:10px}.list-name{font-size:18px;font-weight:950}.list-category{margin-top:3px;color:#888;font-size:11px}.list-address{margin-top:9px;color:#777;font-size:11px}.list-offer{margin-top:11px;padding:11px;background:var(--green2);color:var(--green);border-radius:12px;font-size:10px;font-weight:900}.list-actions{display:flex;gap:8px;margin-top:11px}.list-actions button{flex:1;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;font-size:10px;font-weight:900}.list-actions .dark{background:#111;color:white;border-color:#111}
+.profile{padding:8px 14px}.profile-header{padding:25px 18px;border-radius:27px;color:white;background:radial-gradient(circle at 100% 0%,#377a59,transparent 40%),#111;text-align:center}.avatar{width:78px;height:78px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#b9f2cf,#16834b);display:flex;align-items:center;justify-content:center;color:#111;font-size:29px;font-weight:950}.profile-name{margin-top:12px;font-size:21px;font-weight:950}.profile-phone{margin-top:3px;color:#aaa;font-size:11px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:19px}.stat{padding:11px 4px;background:#ffffff10;border-radius:13px}.stat b{display:block;font-size:18px}.stat span{color:#aaa;font-size:9px}.profile-menu{margin-top:14px}.profile-menu button{width:100%;padding:13px;margin-bottom:8px;border:1px solid var(--line);background:#fff;border-radius:17px;display:flex;align-items:center;gap:12px;text-align:left}.menu-icon{width:39px;height:39px;border-radius:12px;background:#f1f2ee;display:flex;justify-content:center;align-items:center}.menu-title{font-size:12px;font-weight:900}.menu-arrow{margin-left:auto;color:#999}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:77px;background:#ffffffef;backdrop-filter:blur(22px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:50}.nav-btn{border:0;background:transparent;color:#999;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:900}.nav-icon{font-size:21px}.nav-btn.active{color:#111}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:100}.overlay.show{display:flex}.modal{width:min(520px,100%);max-height:94vh;overflow:auto;background:#f5f6f3;border-radius:28px 28px 0 0}.modal-image{width:100%;height:245px;object-fit:cover}.modal-content{padding:20px}.modal-head{display:flex;justify-content:space-between;gap:12px}.modal-head h1{font-size:24px;line-height:1.1}.close{width:40px;height:40px;border:0;background:#e9eae6;border-radius:50%}.verified{display:inline-block;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--green2);color:var(--green);font-size:8px;font-weight:950}.info-row{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.info{padding:8px 10px;background:white;border-radius:9px;font-size:9px;font-weight:850}.modal-address{color:#777;font-size:11px;line-height:1.6}.modal-offer{margin:15px 0;padding:15px;border-radius:16px;background:var(--green2);color:var(--green);font-size:10px;font-weight:900}.modal-offer strong{display:block;margin-top:5px;font-size:18px}.service{background:white;padding:13px;border-radius:13px;margin-top:7px;display:flex;justify-content:space-between;font-size:11px}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1;border:0;border-radius:13px;padding:13px;color:white;font-size:11px;font-weight:900}.call{background:#111}.whatsapp{background:#20bd60}.modal-save{width:100%;margin-top:8px;padding:13px;border:1px solid var(--line);background:white;border-radius:13px;font-size:11px;font-weight:900}
+.form{padding:20px}.field{margin-top:15px}.field label{display:block;margin-bottom:6px;font-size:9px;font-weight:950}.field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;outline:none;background:white}.save-profile{width:100%;margin-top:17px;border:0;background:#111;color:white;padding:14px;border-radius:14px;font-weight:950}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(15px);padding:12px 17px;background:#111;color:white;border-radius:13px;font-size:10px;font-weight:900;opacity:0;pointer-events:none;transition:.3s;z-index:300;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:700px){.app{box-shadow:0 0 50px #0002}}
+</style>
+</head>
+<body>
+<div class="app">
+<section class="page active" id="homePage">
+<header class="header"><div><div class="logo">Local<span>Deal</span></div><div class="location" id="locationText">📍 Near your location</div></div><button class="notification" onclick="toast('🔔 No new notifications')">🔔</button></header>
+<div class="hero"><small>LOCAL DISCOVERY</small><h1>Find what's<br>nearby.</h1><p>Discover trusted businesses, services and exclusive offers around you.</p><div class="hero-pills"><span class="hero-pill">📍 Nearby</span><span class="hero-pill">🏷️ Deals</span><span class="hero-pill">✓ Verified</span></div></div>
+<div class="search"><span>⌕</span><input id="searchInput" placeholder="Search business or service..." oninput="searchBusinesses()"><button class="location-btn" onclick="detectLocation()">📍</button></div>
+<div class="categories">
+<button class="category active" onclick="selectCategory('All',this)">All</button><button class="category" onclick="selectCategory('Restaurant',this)">🍽️ Food</button><button class="category" onclick="selectCategory('Mobile',this)">📱 Mobile</button><button class="category" onclick="selectCategory('Beauty',this)">💇 Beauty</button><button class="category" onclick="selectCategory('Repair',this)">🔧 Repair</button><button class="category" onclick="selectCategory('Health',this)">🩺 Health</button><button class="category" onclick="selectCategory('Fashion',this)">👕 Fashion</button><button class="category" onclick="selectCategory('Education',this)">🎓 Education</button>
+</div>
+<div class="section"><div class="section-header"><div class="section-title"><h2>Nearby</h2><p>Businesses & services around you</p></div><button class="section-link" onclick="showPage('nearbyPage')">View all →</button></div><div class="slider" id="nearbySlider"></div></div>
+<div class="section"><div class="section-header"><div class="section-title"><h2>⏰ Reminder</h2><p>Don't miss your claimed offers</p></div><button class="section-link" onclick="showPage('offersPage')">Offers →</button></div><div class="slider" id="reminderSlider"></div></div>
+<div class="section"><div class="section-header"><div class="section-title"><h2>✨ New to App</h2><p>Recently joined businesses</p></div></div><div class="slider" id="newSlider"></div></div>
+<div class="section"><div class="section-header"><div class="section-title"><h2>🔥 Best Deal</h2><p>Save more near you</p></div><button class="section-link" onclick="showPage('offersPage')">All deals →</button></div><div class="slider" id="bestDealSlider"></div></div>
+</section>
+
+<section class="page" id="nearbyPage"><div class="page-top"><div><h1>Nearby</h1><p>All businesses and services</p></div></div><div class="list" id="businessList"></div></section>
+<section class="page" id="offersPage"><div class="page-top"><div><h1>Best Deals</h1><p>Exclusive offers near you</p></div></div><div class="list" id="offerList"></div></section>
+<section class="page" id="profilePage"><div class="page-top"><div><h1>Profile</h1><p>Your LocalDeal account</p></div></div><div class="profile"><div class="profile-header"><div class="avatar">R</div><div class="profile-name" id="profileName">Rajendar Rana</div><div class="profile-phone" id="profilePhone">Customer</div><div class="stats"><div class="stat"><b id="savedCount">0</b><span>Saved</span></div><div class="stat"><b>3</b><span>Bookings</span></div><div class="stat"><b>4</b><span>Reviews</span></div></div></div><div class="profile-menu"><button onclick="showPage('savedPage')"><span class="menu-icon">♡</span><span class="menu-title">Saved Businesses</span><span class="menu-arrow">›</span></button><button onclick="toast('Bookings opened')"><span class="menu-icon">📅</span><span class="menu-title">My Bookings</span><span class="menu-arrow">›</span></button><button onclick="editProfile()"><span class="menu-icon">✎</span><span class="menu-title">Edit Profile</span><span class="menu-arrow">›</span></button><button onclick="toast('Settings opened')"><span class="menu-icon">⚙</span><span class="menu-title">Settings</span><span class="menu-arrow">›</span></button></div></div></section>
+<section class="page" id="savedPage"><div class="page-top"><div><h1>Saved</h1><p>Your saved businesses</p></div></div><div class="list" id="savedList"></div></section>
+
+<nav class="bottom-nav">
+<button class="nav-btn active" onclick="showPage('homePage',this)"><span class="nav-icon">⌂</span>Home</button>
+<button class="nav-btn" onclick="showPage('nearbyPage',this)"><span class="nav-icon">⌖</span>Nearby</button>
+<button class="nav-btn" onclick="showPage('offersPage',this)"><span class="nav-icon">🏷</span>Deals</button>
+<button class="nav-btn" onclick="showPage('savedPage',this)"><span class="nav-icon">♡</span>Saved</button>
+<button class="nav-btn" onclick="showPage('profilePage',this)"><span class="nav-icon">●</span>Profile</button>
+</nav>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const businesses=[
+{id:1,name:"Green Cafe",cat:"Restaurant",rating:"4.7",distance:"0.8 km",address:"Main Market, Mithapur",offer:"30% OFF lunch",img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",new:true},
+{id:2,name:"Rana Mobile Hub",cat:"Mobile",rating:"4.8",distance:"1.2 km",address:"Station Road, Simdega",offer:"₹500 OFF smartphones",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",new:false},
+{id:3,name:"Style Studio",cat:"Beauty",rating:"4.9",distance:"1.7 km",address:"Main Road, Ranchi",offer:"20% OFF hair spa",img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",new:true},
+{id:4,name:"City Repair Center",cat:"Repair",rating:"4.6",distance:"2.1 km",address:"Market Road",offer:"Free diagnosis",img:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80",new:false},
+{id:5,name:"Care Plus Clinic",cat:"Health",rating:"4.8",distance:"2.4 km",address:"Hospital Road",offer:"Consultation offer",img:"https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80",new:true}
+];
+let selectedCategory="All", saved=JSON.parse(localStorage.getItem("localdeal_saved")||"[]"), claimed=JSON.parse(localStorage.getItem("localdeal_claimed")||"[]");
+
+function card(b){
+return `<div class="business-card"><div class="card-image"><img src="${b.img}"><span class="card-badge">✓ VERIFIED</span><button class="save-btn ${saved.includes(b.id)?'saved':''}" onclick="toggleSave(${b.id},event)">${saved.includes(b.id)?'♥':'♡'}</button></div><div class="card-content"><div class="card-title">${b.name}</div><div class="card-category">${b.cat}</div><div class="card-meta"><span class="rating">★ ${b.rating}</span><span class="distance">📍 ${b.distance}</span></div><div class="card-offer">🏷️ ${b.offer}</div></div></div>`;
+}
+function render(){
+let arr=businesses.filter(b=>selectedCategory==="All"||b.cat===selectedCategory);
+document.getElementById("nearbySlider").innerHTML=arr.slice(0,4).map(card).join("");
+document.getElementById("newSlider").innerHTML=arr.filter(b=>b.new).map(card).join("")||"<div class='offer-card'>No new businesses in this category.</div>";
+document.getElementById("bestDealSlider").innerHTML=arr.slice().sort((a,b)=>a.id-b.id).map(b=>`<div class="offer-card"><div class="offer-top"><div class="offer-icon">🏷️</div><div><h3>${b.offer}</h3><div class="offer-business">${b.name}</div></div></div><div class="offer-description">Exclusive LocalDeal offer from a verified nearby business.</div><div class="coupon"><span>LOCAL${b.id}00</span><span>Copy</span></div><button class="claim-btn ${claimed.includes(b.id)?'claimed':''}" onclick="claim(${b.id})">${claimed.includes(b.id)?'✓ Claimed':'Claim Offer'}</button></div>`).join("");
+document.getElementById("reminderSlider").innerHTML=claimed.length?claimed.map(id=>{let b=businesses.find(x=>x.id===id);return `<div class="reminder-card"><div class="reminder-icon">⏰</div><h3>${b.name}</h3><p>${b.offer} is saved to your reminders.</p><span class="reminder-time">TODAY · 6:00 PM</span></div>`}).join(""):`<div class="empty-slider"><div>⏰</div><h3>No reminders yet</h3><p>Claim an offer and it will appear here.</p></div>`;
+renderList(arr);renderSaved();document.getElementById("savedCount").textContent=saved.length;
+}
+function renderList(arr){
+document.getElementById("businessList").innerHTML=arr.map(b=>`<div class="list-card"><div class="list-image"><img src="${b.img}"><button class="save-btn ${saved.includes(b.id)?'saved':''}" onclick="toggleSave(${b.id},event)">${saved.includes(b.id)?'♥':'♡'}</button></div><div class="list-body"><div class="list-head"><div><div class="list-name">${b.name}</div><div class="list-category">${b.cat} · ★ ${b.rating}</div></div><span class="distance">${b.distance}</span></div><div class="list-address">📍 ${b.address}</div><div class="list-offer">${b.offer}</div><div class="list-actions"><button onclick="openBusiness(${b.id})">View</button><button class="dark" onclick="toast('📞 Calling ${b.name}')">Call</button></div></div></div>`).join("");
+}
+function renderSaved(){
+let arr=businesses.filter(b=>saved.includes(b.id));
+document.getElementById("savedList").innerHTML=arr.length?arr.map(b=>`<div class="list-card"><div class="list-body"><div class="list-name">${b.name}</div><div class="list-category">${b.cat} · ★ ${b.rating}</div><div class="list-address">📍 ${b.address}</div><button class="modal-save" onclick="openBusiness(${b.id})">View Business</button></div></div>`).join(""):"<div class='card' style='padding:30px;text-align:center'>♡<h3>No saved businesses</h3><p>Tap ♡ on any business to save it.</p></div>";
+}
+function openBusiness(id){
+let b=businesses.find(x=>x.id===id);
+document.getElementById("modal").innerHTML=`<img class="modal-image" src="${b.img}"><div class="modal-content"><div class="modal-head"><div><h1>${b.name}</h1><span class="verified">✓ VERIFIED BUSINESS</span></div><button class="close" onclick="closeModal()">×</button></div><div class="info-row"><span class="info">★ ${b.rating}</span><span class="info">📍 ${b.distance}</span><span class="info">🟢 Open now</span></div><p class="modal-address">📍 ${b.address}</p><div class="modal-offer">🏷️ Exclusive LocalDeal Offer<strong>${b.offer}</strong></div><h3>Services</h3><div class="service"><span>Premium Service</span><b>₹999</b></div><div class="service"><span>Standard Service</span><b>₹499</b></div><div class="modal-actions"><button class="call" onclick="toast('📞 Calling ${b.name}')">📞 Call</button><button class="whatsapp" onclick="toast('💬 WhatsApp opened')">WhatsApp</button></div><button class="modal-save" onclick="toggleSave(${b.id})">${saved.includes(b.id)?'♥ Remove from Saved':'♡ Save Business'}</button></div>`;
+document.getElementById("overlay").classList.add("show");
+}
+function closeModal(){document.getElementById("overlay").classList.remove("show")}
+function toggleSave(id,e){if(e)e.stopPropagation();saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("localdeal_saved",JSON.stringify(saved));render();toast(saved.includes(id)?"♡ Business saved":"Removed from saved")}
+function claim(id){if(!claimed.includes(id))claimed.push(id);localStorage.setItem("localdeal_claimed",JSON.stringify(claimed));render();toast("✓ Offer claimed")}
+function selectCategory(cat,el){selectedCategory=cat;document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
+function searchBusinesses(){let q=document.getElementById("searchInput").value.toLowerCase();let arr=businesses.filter(b=>(selectedCategory==="All"||b.cat===selectedCategory)&&(b.name.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)));document.getElementById("nearbySlider").innerHTML=arr.map(card).join("")||"<div class='empty-slider'>No business found</div>"}
+function showPage(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="nearbyPage")renderList(businesses);if(id==="savedPage")renderSaved();window.scrollTo(0,0)}
+function detectLocation(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(()=>{document.getElementById("locationText").textContent="📍 Location detected";toast("📍 Location detected")},()=>toast("Location permission denied"))}else toast("Location unavailable")}
+function editProfile(){let name=prompt("Enter your name",document.getElementById("profileName").textContent);if(name){document.getElementById("profileName").textContent=name;localStorage.setItem("localdeal_name",name);toast("Profile updated")}}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");clearTimeout(window.tt);window.tt=setTimeout(()=>x.classList.remove("show"),1800)}
+let n=localStorage.getItem("localdeal_name");if(n)document.getElementById("profileName").textContent=n;
+render();
+</script>
+</body>
+</html>
